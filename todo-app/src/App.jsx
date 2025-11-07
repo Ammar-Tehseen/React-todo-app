@@ -1,10 +1,10 @@
 import { useState } from "react";
 
-function CLass06() {
+function App() {
   const [todos, setTodos] = useState([]);
   const [newTodo, setNewTodo] = useState("");
   const [editId, setEditId] = useState(null);
-  const [search, setSearch] = useState(""); 
+  const [search, setSearch] = useState("");
 
   function handleAdd() {
     if (editId) {
@@ -40,44 +40,132 @@ function CLass06() {
   );
 
   return (
-    <div>
-      <h1>Todo App</h1>
+    <div style={{
+      fontFamily: 'Arial, sans-serif',
+      maxWidth: '600px',
+      margin: '0 auto',
+      padding: '20px',
+      backgroundColor: '#ffffffff',
+      borderRadius: '10px',
+      boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
+      minHeight: '10vh'
+    }}> 
+      <h1 style={{
+        textAlign: 'center',
+        color: '#333',
+        marginBottom: '20px',
+        fontSize: '2.5em'
+      }}>Todo App</h1>
 
-      <div>
+      <div style={{ marginBottom: '20px' }}>
         <input
           type="text"
           placeholder="Search todos..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          style={{ marginBottom: "10px" }}
+          style={{
+            width: '100%',
+            padding: '10px',
+            fontSize: '16px',
+            border: '1px solid #ccc',
+            borderRadius: '5px',
+            boxSizing: 'border-box'
+          }}
         />
       </div>
 
-      <div>
+      <div style={{
+        display: 'flex',
+        marginBottom: '20px',
+        gap: '10px'
+      }}>
         <input
           type="text"
           value={newTodo}
           onChange={(e) => setNewTodo(e.target.value)}
           placeholder="Enter a todo"
+          style={{
+            flex: 1,
+            padding: '10px',
+            fontSize: '16px',
+            border: '1px solid #ccc',
+            borderRadius: '5px',
+            boxSizing: 'border-box'
+          }}
         />
-        <button onClick={handleAdd}>
+        <button onClick={handleAdd} style={{
+          padding: '10px 20px',
+          fontSize: '16px',
+          backgroundColor: editId ? '#28a745' : '#007bff',
+          color: 'white',
+          border: 'none',
+          borderRadius: '5px',
+          cursor: 'pointer',
+          transition: 'background-color 0.3s'
+        }}>
           {editId ? "Update" : "Add"}
         </button>
       </div>
 
       <div>
-        {filteredTodos.map((todo) => (
-          <div key={todo.id} style={{ margin: "10px 0" }}>
-            <h3 style={{ display: "inline", marginRight: "10px" }}>
-              {todo.text}
-            </h3>
-            <button onClick={() => handleEdit(todo.id)}>edit</button>
-            <button onClick={() => handleDelete(todo.id)}>Delete</button>
-          </div>
-        ))}
+        {filteredTodos.length === 0 ? (
+          <p style={{
+            textAlign: 'center',
+            color: '#666',
+            fontStyle: 'italic'
+          }}>No todos found. Add one above!</p>
+        ) : (
+          filteredTodos.map((todo) => (
+            <div key={todo.id} style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '15px',
+              marginBottom: '10px',
+              backgroundColor: 'white',
+              borderRadius: '5px',
+              boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
+              border: '1px solid #eee'
+            }}>
+              <span style={{
+                flex: 1,
+                fontSize: '18px',
+                color: '#333'
+              }}>
+                {todo.text}
+              </span>
+              <div style={{ display: 'flex', gap: '10px' }}>
+                <button onClick={() => handleEdit(todo.id)} style={{
+                  padding: '8px 12px',
+                  fontSize: '14px',
+                  backgroundColor: '#ffc107',
+                  color: 'white',
+                  border: 'none',
+                  borderRadius: '3px',
+                  cursor: 'pointer',
+                  transition: 'background-color 0.3s'
+                }}>
+                  Edit
+                </button>
+                <button onClick={() => handleDelete(todo.id)} style={{
+                  padding: '8px 12px',
+                  fontSize: '14px',
+                  backgroundColor: '#dc3545',
+                  color: 'white',
+                  border: 'none',
+                  borderRadius: '3px',
+                  cursor: 'pointer',
+                  transition: 'background-color 0.3s'
+                }}>
+                  Delete
+                </button>
+              </div>
+            </div>
+          ))
+        )}
       </div>
     </div>
   );
 }
 
-export default CLass06; 
+export default App;
